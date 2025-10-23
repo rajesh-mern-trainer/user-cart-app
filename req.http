@@ -1,0 +1,14 @@
+### Read all products
+GET http://localhost:8080/product-api/products
+
+### Read user by ID
+GET http://localhost:8080/user-api/user/68f9afb99242b06fae88df4a
+
+### Add to  cart req
+PUT http://localhost:8080/user-api/user/68f9afb99242b06fae88df4a
+Content-Type: application/json
+
+{
+    "productId":"68f9b00d9242b06fae88df4d",
+    "count":1
+}

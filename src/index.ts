@@ -1,10 +1,14 @@
 import express from "express";
 import { connectDB, closeDB } from "./config/db";
 import { configDotenv } from "dotenv";
+import { userRoute } from "./routes/userRoutes";
+import { productRoute } from "./routes/productRoutes";
 configDotenv();
 
 const app = express();
 app.use(express.json());
+app.use("/user-api",userRoute)
+app.use("/product-api",productRoute)
 
 const PORT = process.env["PORT"] || 3000;
 
