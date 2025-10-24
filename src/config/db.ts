@@ -22,3 +22,5 @@ export const closeDB = async (): Promise<void> => {
     console.error("❌ Error closing MongoDB connection:", (err as Error).message);
   }
 };
+
+mongoose.set('debug',true)

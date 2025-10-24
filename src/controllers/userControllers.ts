@@ -5,8 +5,9 @@ import { UserModel } from "../models/UserModel";
 export const readUserByName = async (req: Request, res: Response) => {
   //get user id
   let uid = req.params["userId"];
-  //get user
-  let user = await UserModel.findById(uid).populate({ path: "cart.productId", model: "product" });
+  //get user( Its saying, go inside "user doc" , find each "productId" of "cart" array and replace each productId with actual product document)
+//   let user = await UserModel.findById(uid).populate({ path: "cart.productId", model: "product" });
+ let user = await UserModel.findById(uid).populate("cart.productId");
   //if user not found
   if (user === null) {
     res.status(401).json({ message: "Invalid User" });

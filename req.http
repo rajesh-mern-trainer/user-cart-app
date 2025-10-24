@@ -12,3 +12,37 @@ Content-Type: application/json
     "productId":"68f9b00d9242b06fae88df4d",
     "count":1
 }
+
+### Create Patient
+POST http://localhost:8080/patient-api/patient
+Content-Type: application/json
+
+{
+    "name":"mamatha",
+    "age":27,
+    "contact":88888
+}
+
+
+### Create new Doctor
+POST http://localhost:8080/doctor-api/doctor
+Content-Type: application/json
+
+{
+    "name":"Dr.Ravi",
+    "specialization":"Surgeon",
+    "appointments":[]
+}
+
+### Create Appointment for a doctor
+PUT http://localhost:8080/patient-api/doctor/68fb10fd487155bb96745db1
+Content-Type: application/json
+
+{
+    "patientId":"68fb117b487155bb96745db8",
+    "date":"2025-10-24",
+    "reason":"headache"
+}
+
+### read doctor by id
+GET http://localhost:8080/doctor-api/doctor/68fb10fd487155bb96745db1

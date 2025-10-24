@@ -3,12 +3,16 @@ import { connectDB, closeDB } from "./config/db";
 import { configDotenv } from "dotenv";
 import { userRoute } from "./routes/userRoutes";
 import { productRoute } from "./routes/productRoutes";
+import { patientRoute } from "./routes/patientRoutes";
+import { doctorRoute } from "./routes/doctorRoutes";
 configDotenv();
 
 const app = express();
 app.use(express.json());
 app.use("/user-api",userRoute)
 app.use("/product-api",productRoute)
+app.use("/patient-api",patientRoute)
+app.use('/doctor-api',doctorRoute)
 
 const PORT = process.env["PORT"] || 3000;
 
